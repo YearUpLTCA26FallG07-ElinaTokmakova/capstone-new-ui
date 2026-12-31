@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VINYL SOUND — Catalog</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="sheet">
+
+    <header class="site-header">
+      <nav class="nav-links" aria-label="Main">
+        <button type="button" data-nav="catalog">Shop</button>
+        <button type="button" data-nav="catalog" data-focus-categories>Categories</button>
+      </nav>
+
+      <button type="button" class="wordmark" data-nav="catalog" aria-label="VINYL SOUND home">VINYL SOUND</button>
+
+      <div class="header-actions">
+        <span id="account-area"></span>
+        <button type="button" class="icon-btn" id="cart-button" aria-label="View cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 8h15l-1.5 9h-12z"></path>
+            <path d="M6 8L5 3H2"></path>
+            <circle cx="9" cy="20" r="1.4"></circle>
+            <circle cx="18" cy="20" r="1.4"></circle>
+          </svg>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="message-banner" class="message-banner" role="alert" hidden></div>
+
+    <main>
+      <!-- Catalog -->
+      <section class="view" data-view="catalog">
+        <h1 class="view-title">Catalog</h1>
+
+        <div class="catalog-bar">
+          <div class="catalog-filters">
+            <label>Category
+              <select id="filter-category" aria-label="Filter by category">
+                <option value="0">All categories</option>
+              </select>
+            </label>
+            <label>Min price
+              <input type="number" id="filter-min-price" min="0" step="10" placeholder="Any">
+            </label>
+            <label>Max price
+              <input type="number" id="filter-max-price" min="0" step="10" placeholder="Any">
+            </label>
+            <label id="genre-filter" hidden>Genre
+              <select id="filter-subcategory" aria-label="Filter by genre">
+                <option value="">All genres</option>
+              </select>
+            </label>
+            <button type="button" class="btn-text" id="clear-filters">Clear filters</button>
+          </div>
+          <label class="sort-control">
+            <span class="sr-only">Sort products</span>
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price ↑</option>
+              <option value="price-desc">Price ↓</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+        <div id="infinite-sentinel" aria-hidden="true"></div>
+      </section>
+
+      <!-- Cart -->
+      <section class="view" data-view="cart" hidden>
+        <h1 class="view-title">Cart</h1>
+        <div id="cart-content"></div>
+      </section>
+
+      <!-- Login -->
+      <section class="view" data-view="login" hidden>
+        <h1 class="view-title">Login</h1>
+        <form class="auth-form" id="login-form">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="submit" class="btn-primary">Login</button>
+          <p class="auth-switch">No account? <button type="button" class="btn-text" data-nav="register">Register</button></p>
+        </form>
+      </section>
+
+      <!-- Register -->
+      <section class="view" data-view="register" hidden>
+        <h1 class="view-title">Register</h1>
+        <form class="auth-form" id="register-form">
+          <label for="register-username">Username</label>
+          <input id="register-username" name="username" type="text" autocomplete="username" required>
+          <label for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" required>
+          <label for="register-confirm">Confirm password</label>
+          <input id="register-confirm" name="confirmPassword" type="password" autocomplete="new-password" required>
+          <button type="submit" class="btn-primary">Create account</button>
+          <p class="auth-switch">Already registered? <button type="button" class="btn-text" data-nav="login">Login</button></p>
+        </form>
+      </section>
+
+      <!-- Profile -->
+      <section class="view" data-view="profile" hidden>
+        <h1 class="view-title">Profile</h1>
+        <form class="auth-form form-wide" id="profile-form">
+          <label for="profile-firstName">First name</label>
+          <input id="profile-firstName" name="firstName" type="text" autocomplete="given-name">
+          <label for="profile-lastName">Last name</label>
+          <input id="profile-lastName" name="lastName" type="text" autocomplete="family-name">
+          <label for="profile-phone">Phone</label>
+          <input id="profile-phone" name="phone" type="tel" autocomplete="tel">
+          <label for="profile-email">Email</label>
+          <input id="profile-email" name="email" type="email" autocomplete="email">
+          <label for="profile-address">Address</label>
+          <input id="profile-address" name="address" type="text" autocomplete="street-address">
+          <label for="profile-city">City</label>
+          <input id="profile-city" name="city" type="text" autocomplete="address-level2">
+          <label for="profile-state">State</label>
+          <input id="profile-state" name="state" type="text" autocomplete="address-level1">
+          <label for="profile-zip">Zip</label>
+          <input id="profile-zip" name="zip" type="text" autocomplete="postal-code">
+          <p class="form-note">Your address is used as the shipping address at checkout. Fields left blank keep their current value.</p>
+          <button type="submit" class="btn-primary">Save profile</button>
+          <div class="danger-zone">
+            <p>Deleting your profile removes your saved details (name, phone, email and address). Your account and orders stay.</p>
+            <button type="button" class="btn-danger" id="delete-profile">Delete profile</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Orders -->
+      <section class="view" data-view="orders" hidden>
+        <h1 class="view-title">Your orders</h1>
+        <div id="orders-content"></div>
+      </section>
+
+      <!-- Admin -->
+      <section class="view" data-view="admin" hidden>
+        <h1 class="view-title">Admin</h1>
+
+        <h2 class="section-subtitle" id="admin-product-title">Add product</h2>
+        <form class="admin-form" id="admin-product-form">
+          <label for="admin-product-name">Name *</label>
+          <input id="admin-product-name" name="name" type="text" required>
+          <label for="admin-product-price">Price *</label>
+          <input id="admin-product-price" name="price" type="number" min="0.01" step="0.01" required>
+          <label for="admin-product-category">Category *</label>
+          <select id="admin-product-category" name="categoryId" required></select>
+          <label for="admin-product-subCategory">Genre / subcategory *</label>
+          <input id="admin-product-subCategory" name="subCategory" type="text" required>
+          <label for="admin-product-stock">Stock</label>
+          <input id="admin-product-stock" name="stock" type="number" min="0" step="1" value="0">
+          <label for="admin-product-imageUrl">Image file *</label>
+          <input id="admin-product-imageUrl" name="imageUrl" type="text" placeholder="e.g. abbey-road-vinyl.jpg" required>
+          <label for="admin-product-description">Description *</label>
+          <textarea id="admin-product-description" name="description" rows="3" required></textarea>
+          <label class="checkbox-label" for="admin-product-featured">
+            <input id="admin-product-featured" name="featured" type="checkbox"> Featured (best seller)
+          </label>
+          <div class="admin-form-actions">
+            <button type="submit" class="btn-primary" id="admin-product-submit">Add product</button>
+            <button type="button" class="btn-text" id="admin-product-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div id="admin-products"></div>
+
+        <h2 class="section-subtitle" id="admin-category-title">Add category</h2>
+        <form class="admin-form" id="admin-category-form">
+          <label for="admin-category-name">Name *</label>
+          <input id="admin-category-name" name="name" type="text" required>
+          <label for="admin-category-description">Description</label>
+          <input id="admin-category-description" name="description" type="text">
+          <div class="admin-form-actions">
+            <button type="submit" class="btn-primary" id="admin-category-submit">Add category</button>
+            <button type="button" class="btn-text" id="admin-category-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div id="admin-categories"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="about">
+      <span>VINYL SOUND</span>
+      <p>Vinyl records, CDs and music accessories.</p>
+    </footer>
+  </div>
+
+  <!-- Product detail modal -->
+  <div class="modal-overlay" id="product-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close product details">&times;</button>
+      <div class="modal-image">
+        <img id="modal-img" src="" alt="">
+      </div>
+      <div class="modal-info">
+        <p class="card-label" id="modal-label"></p>
+        <h2 id="modal-name"></h2>
+        <p class="modal-price" id="modal-price"></p>
+        <p class="modal-description" id="modal-description"></p>
+        <p class="modal-meta" id="modal-meta"></p>
+        <button type="button" class="btn-primary" id="modal-add">Add to cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
